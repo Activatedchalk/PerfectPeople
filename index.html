@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect People - Create Your Profile</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff0f5; /* Soft romantic pink background */
+            margin: 0;
+            padding: 30px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            color: #c71585;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 2px solid #ffb6c1;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        button {
+            background: #ff1493;
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        button:hover {
+            background: #c71585;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to Perfect People</h1>
+        <p style="text-align:center; color:#c71585;">Let's create your loving profile</p>
+        <form id="setupForm">
+            <label for="pfp">Upload a Profile Picture (optional but recommended):</label>
+            <input type="file" id="pfp" accept="image/*">
+
+            <label for="bio">About You (Your story, what makes you smile...):</label>
+            <textarea id="bio" rows="5" placeholder="Share a bit about yourself... 💕"></textarea>
+
+            <label for="disability">Your Disability(ies) - select all that apply:</label>
+            <select id="disability" multiple size="10">
+                <optgroup label="Mental Health & Neurodiversity">
+                    <option value="depression">Depression</option>
+                    <option value="anxiety">Anxiety Disorders</option>
+                    <option value="bipolar">Bipolar Disorder</option>
+                    <option value="schizophrenia">Schizophrenia</option>
+                    <option value="ptsd">PTSD</option>
+                    <option value="adhd">ADHD</option>
+                    <option value="autism">Autism Spectrum</option>
+                    <option value="ocd">OCD</option>
+                </optgroup>
+                <optgroup label="Physical Disabilities">
+                    <option value="mobility">Mobility / Wheelchair User</option>
+                    <option value="visual">Visual Impairment / Blind</option>
+                    <option value="hearing">Deaf / Hard of Hearing</option>
+                    <option value="amputation">Amputation / Limb Difference</option>
+                    <option value="cerebral_palsy">Cerebral Palsy</option>
+                    <option value="spinal_cord">Spinal Cord Injury</option>
+                    <option value="muscular_dystrophy">Muscular Dystrophy</option>
+                </optgroup>
+                <optgroup label="Autoimmune & Chronic Conditions">
+                    <option value="lupus">Lupus</option>
+                    <option value="ms">Multiple Sclerosis</option>
+                    <option value="rheumatoid_arthritis">Rheumatoid Arthritis</option>
+                    <option value="crohns">Crohn's / IBD</option>
+                    <option value="type1_diabetes">Type 1 Diabetes</option>
+                    <option value="psoriasis">Psoriasis</option>
+                    <option value="celiac">Celiac Disease</option>
+                    <option value="fibromyalgia">Fibromyalgia</option>
+                </optgroup>
+            </select>
+
+            <label for="interests">Interests & Hobbies (select multiple):</label>
+            <select id="interests" multiple size="8">
+                <option value="reading">Reading / Books</option>
+                <option value="movies">Movies & TV</option>
+                <option value="gaming">Video Games</option>
+                <option value="music">Music</option>
+                <option value="art">Art & Creativity</option>
+                <option value="cooking">Cooking / Baking</option>
+                <option value="nature">Nature & Outdoors</option>
+                <option value="adaptive_sports">Adaptive Sports</option>
+            </select>
+
+            <label>
+                <input type="checkbox" id="sameDisability"> I prefer to connect with others who have similar disabilities
+            </label>
+
+            <label style="display:inline-block; margin-right:30px;">
+                <input type="radio" name="scope" value="local" checked> Show local matches (near me)
+            </label>
+            <label style="display:inline-block;">
+                <input type="radio" name="scope" value="global"> Show global matches
+            </label>
+
+            <button type="submit">Save & Start Connecting 💖</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('setupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const data = {
+                bio: document.getElementById('bio').value.trim(),
+                disabilities: Array.from(document.getElementById('disability').selectedOptions).map(o => o.value),
+                interests: Array.from(document.getElementById('interests').selectedOptions).map(o => o.value),
+                sameDisability: document.getElementById('sameDisability').checked,
+                scope: document.querySelector('input[name="scope"]:checked').value
+            };
+
+            // In real app: Upload PFP to storage, save data to database
+            localStorage.setItem('perfectPeopleUser', JSON.stringify(data));
+            alert('Your profile is ready! Welcome to Perfect People ❤️');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
